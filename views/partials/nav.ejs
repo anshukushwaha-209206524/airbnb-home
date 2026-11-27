@@ -1,0 +1,304 @@
+
+<style>
+  .main-navbar {
+    background: #ffffff;
+    color: #222;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+  }
+
+  .nav-container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 24px;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    color: #ff385c;
+    font-size: 29px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 15px;
+    border-radius: 25px;
+    color: #444;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: #fff0f2;
+    color: #ff385c;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    border: 1px solid #ff385c;
+    border-radius: 25px;
+    padding: 10px 20px;
+    background: white;
+    color: #ff385c;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+  }
+
+  .nav-btn:hover {
+    background: #ff385c;
+    color: white;
+  }
+
+  .nav-logout {
+    background: #ff385c;
+    color: white;
+  }
+
+  .nav-logout:hover {
+    background: #e31c5f;
+    color: white;
+  }
+
+  .mobile-toggle {
+    display: none;
+    border: none;
+    background: #fff0f2;
+    color: #ff385c;
+    border-radius: 10px;
+    font-size: 25px;
+    padding: 5px 12px;
+    cursor: pointer;
+  }
+
+  .mobile-links {
+    display: none;
+    padding: 10px 22px 20px;
+    border-top: 1px solid #eee;
+  }
+
+  .mobile-links.open {
+    display: block;
+  }
+
+  .mobile-links a {
+    display: block;
+    padding: 13px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+
+  .mobile-links a:hover {
+    background: #fff0f2;
+    color: #ff385c;
+  }
+
+  .mobile-links form {
+    padding: 10px;
+  }
+
+  .mobile-links button {
+    width: 100%;
+  }
+
+  @media(max-width: 768px) {
+    .nav-container {
+      min-height: 65px;
+      padding: 0 16px;
+    }
+
+    .desktop-navigation {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: block;
+    }
+  }
+
+  @media(min-width: 769px) {
+    .mobile-navigation {
+      display: none;
+    }
+  }
+</style>
+
+<header class="main-navbar">
+  <nav class="nav-container">
+
+    <a href="/" class="nav-logo">airbnb.</a>
+
+    <!-- Desktop Navigation -->
+    <div class="desktop-navigation">
+      <ul class="nav-links">
+
+        <li>
+          <a href="/"
+             class="<%= currentPage === 'index' ? 'active' : '' %>">
+            Home
+          </a>
+        </li>
+
+        <% if (isLoggedIn && user) { %>
+
+          <% if (user.userType === 'guest') { %>
+
+            <li>
+              <a href="/homes"
+                 class="<%= currentPage === 'Home' ? 'active' : '' %>">
+                Homes
+              </a>
+            </li>
+
+            <li>
+              <a href="/favourites"
+                 class="<%= currentPage === 'favourites' ? 'active' : '' %>">
+                Favourites
+              </a>
+            </li>
+
+            <li>
+              <a href="/bookings"
+                 class="<%= currentPage === 'bookings' ? 'active' : '' %>">
+                Bookings
+              </a>
+            </li>
+
+          <% } else if (user.userType === 'host') { %>
+
+            <li>
+              <a href="/host/host-home-list"
+                 class="<%= currentPage === 'host-homes' ? 'active' : '' %>">
+                Host Homes
+              </a>
+            </li>
+
+            <li>
+              <a href="/host/add-home"
+                 class="<%= currentPage === 'addHome' ? 'active' : '' %>">
+                + Add Home
+              </a>
+            </li>
+
+          <% } %>
+
+        <% } %>
+
+      </ul>
+    </div>
+
+    <!-- Desktop Right Side -->
+    <div class="nav-right desktop-navigation">
+
+      <% if (!isLoggedIn) { %>
+
+        <a href="/signup" class="nav-btn">Sign Up</a>
+        <a href="/login" class="nav-btn nav-logout">Login</a>
+
+      <% } else { %>
+
+        <form action="/logout" method="POST">
+          <button type="submit" class="nav-btn nav-logout">
+            Logout
+          </button>
+        </form>
+
+      <% } %>
+
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="mobile-navigation">
+      <button
+        type="button"
+        class="mobile-toggle"
+        id="mobile-menu-button"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+        ☰
+      </button>
+    </div>
+
+  </nav>
+
+  <!-- Mobile Navigation Links -->
+  <div class="mobile-navigation mobile-links" id="mobile-menu">
+
+    <a href="/">Home</a>
+
+    <% if (isLoggedIn && user) { %>
+
+      <% if (user.userType === 'guest') { %>
+
+        <a href="/homes">Homes</a>
+        <a href="/favourites">Favourites</a>
+        <a href="/bookings">Bookings</a>
+
+      <% } else if (user.userType === 'host') { %>
+
+        <a href="/host/host-home-list">Host Homes</a>
+        <a href="/host/add-home">+ Add Home</a>
+
+      <% } %>
+
+      <form action="/logout" method="POST">
+        <button type="submit" class="nav-btn nav-logout">
+          Logout
+        </button>
+      </form>
+
+    <% } else { %>
+
+      <a href="/signup">Sign Up</a>
+      <a href="/login">Login</a>
+
+    <% } %>
+
+  </div>
+</header>
+
+<script>
+  const menuButton = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  if (menuButton && mobileMenu) {
+    menuButton.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+
+      const isOpen = mobileMenu.classList.contains("open");
+      menuButton.setAttribute("aria-expanded", isOpen);
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+  }
+</script>

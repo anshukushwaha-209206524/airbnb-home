@@ -1,0 +1,367 @@
+
+<%- include('../partials/head') %>
+</head>
+
+<body>
+
+  <%- include('../partials/nav') %>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f7f7f7;
+      font-family: Arial, sans-serif;
+      color: #222;
+    }
+
+    .fav-page {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 45px 25px 70px;
+    }
+
+    /* Heading */
+    .fav-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .fav-heading h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: #222;
+      margin: 0 0 12px;
+    }
+
+    .fav-heading h1 span {
+      color: #ff385c;
+    }
+
+    .fav-heading p {
+      color: #777;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    /* Grid */
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      width: 100%;
+    }
+
+    /* Card */
+    .fav-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+      border: 1px solid #eee;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      min-width: 0;
+    }
+
+    .fav-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+    }
+
+    /* Image */
+    .fav-image {
+      height: 200px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #eee;
+    }
+
+    .fav-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .fav-card:hover .fav-image img {
+      transform: scale(1.05);
+    }
+
+    .fav-heart {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff385c;
+      font-size: 21px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    /* Details */
+    .fav-details {
+      padding: 20px;
+    }
+
+    .fav-details h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: #222;
+      overflow-wrap: anywhere;
+    }
+
+    .fav-location {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .fav-location i {
+      color: #ff385c;
+      margin-right: 7px;
+    }
+
+    /* Price and Rating */
+    .fav-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .fav-price {
+      color: #ff385c;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .fav-night {
+      color: #888;
+      font-size: 13px;
+    }
+
+    .fav-rating {
+      color: #444;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .fav-rating span {
+      color: #f5b400;
+      font-size: 18px;
+      margin-right: 4px;
+    }
+
+    /* Remove button */
+    .fav-remove {
+      width: 100%;
+      border: 1px solid #ff385c;
+      border-radius: 9px;
+      padding: 12px;
+      background: #fff0f2;
+      color: #ff385c;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .fav-remove:hover {
+      background: #ff385c;
+      color: white;
+    }
+
+    /* Empty favourites */
+    .fav-empty {
+      background: white;
+      text-align: center;
+      padding: 65px 20px;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .fav-empty-icon {
+      font-size: 65px;
+      color: #ffb5c1;
+      margin-bottom: 15px;
+    }
+
+    .fav-empty h2 {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .fav-empty p {
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .fav-explore {
+      display: inline-block;
+      background: #ff385c;
+      color: white;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .fav-explore:hover {
+      background: #e51d50;
+    }
+
+    /* Tablet */
+    @media (max-width: 950px) {
+      .fav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .fav-page {
+        padding: 30px 16px 45px;
+      }
+
+      .fav-heading h1 {
+        font-size: 27px;
+      }
+
+      .fav-heading p {
+        font-size: 14px;
+      }
+
+      .fav-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .fav-image {
+        height: 210px;
+      }
+
+      .fav-details {
+        padding: 17px;
+      }
+    }
+  </style>
+
+  <main class="fav-page">
+
+    <!-- Heading -->
+    <div class="fav-heading">
+      <h1>Your Favourite Homes <span>♥</span></h1>
+      <p>Discover and manage the places you love.</p>
+    </div>
+
+    <% if (favouriteHomes && favouriteHomes.length > 0) { %>
+
+      <!-- Favourite Grid -->
+      <div class="fav-grid">
+
+        <% favouriteHomes.forEach(home => { %>
+
+          <% if (home) { %>
+
+            <!-- Favourite Card -->
+            <div class="fav-card">
+
+              <!-- Image -->
+              <div class="fav-image">
+
+                <img
+                  src="<%= home.imageUrl %>"
+                  alt="<%= home.housename %>"
+                  loading="lazy"
+                >
+
+                <div class="fav-heart">♥</div>
+
+              </div>
+
+              <!-- Details -->
+              <div class="fav-details">
+
+                <h3><%= home.housename %></h3>
+
+                <div class="fav-location">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <%= home.location %>
+                </div>
+
+                <!-- Price and Rating -->
+                <div class="fav-info">
+
+                  <div>
+                    <span class="fav-price">
+                      Rs<%= home.price %>
+                    </span>
+                    <span class="fav-night"> / night</span>
+                  </div>
+
+                  <div class="fav-rating">
+                    <span>★</span>
+                    <%= home.rating %>
+                  </div>
+
+                </div>
+
+                <!-- Remove Favourite -->
+                <form
+                  action="/favourites/delete/<%= home._id %>"
+                  method="POST"
+                >
+                  <button type="submit" class="fav-remove">
+                    ♥ Remove from favourites
+                  </button>
+                </form>
+
+              </div>
+
+            </div>
+
+          <% } %>
+
+        <% }) %>
+
+      </div>
+
+    <% } else { %>
+
+      <!-- Empty Favourite Page -->
+      <div class="fav-empty">
+
+        <div class="fav-empty-icon">♡</div>
+
+        <h2>No favourites yet!</h2>
+
+        <p>
+          You haven't saved any homes yet.
+          Explore beautiful places and add them to your favourites.
+        </p>
+
+        <a href="/homes" class="fav-explore">
+          Explore Homes
+        </a>
+
+      </div>
+
+    <% } %>
+
+  </main>
+
+</body>
+</html>
